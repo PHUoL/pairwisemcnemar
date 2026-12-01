@@ -671,10 +671,9 @@ mcnemar_control <- function(data,
     s[j] <- min(qsum, 1)
   }
   adj <- cummax(s)
-  # map back to original order
-  out_idx <- integer(length(ok)); out_idx[ord] <- seq_along(ord)
-  out_vec <- rep(NA_real_, length(ok)); out_vec[out_idx] <- adj
-  out[ok] <- pmin(out_vec, 1)
+  # Map the step-down adjusted values directly from ordered rank
+  # back to the corresponding original hypothesis positions.
+  out[ok[ord]] <- pmin(adj, 1)
   out
 }
 
