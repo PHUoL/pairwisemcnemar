@@ -5,9 +5,16 @@
 
 [![R-CMD-check](https://github.com/PHUoL/pairwisemcnemar/actions/workflows/R-CMD-check.yaml/badge.svg?branch=main)](https://github.com/PHUoL/pairwisemcnemar/actions/workflows/R-CMD-check.yaml)
 
-The goal of this package is to allow for multiple uses of McNemar test
-in a single test where a control is compared against one or more
-treatment conditions.
+The goal of this package is to provide a convenient function for
+multiple McNemar tests for comparing an experimental control against one
+or more treatment conditions. It uses functions from the
+[contingencytables](https://ocbe-uio.github.io/contingencytables/)
+package for the McNemar test and the
+[effectsize](https://easystats.github.io/effectsize/) package for
+calculating Cohen’s g. If you are looking for multiple pairwise
+comparisons with the McNemar test, you can use the
+`pairwise_mcnemar_test()` function from the
+[rstatix](https://rpkgs.datanovia.com/rstatix/index.html) package.
 
 ## Installation
 
@@ -27,7 +34,7 @@ library(mcnemarControl)
 ```
 
 You need to first create the data frame, as shown in the example below.
-You can also import a data. Data must be fornatted in long format.
+You can also import a data. Data must be formatted in long format.
 
 ``` r
 dat <- mcnemar_example_long(seed = 2)
@@ -38,7 +45,7 @@ You can pro
 
 ``` r
 #
-fit <- mcnemar_control(dat2, id = "id", condition = "condition", outcome = "outcome",
+fit <- mcnemar_control(dat, id = "id", condition = "condition", outcome = "outcome",
                        control = "Control", method="asymptotic",p_adjust="holm", ci=0.95)
 #
 fit
@@ -55,7 +62,6 @@ fit
 #1 Control TrtA         40         16 asymptotic    4      0.0001     0.0002   0.5     0.306   0.5   holm           95%     
 #2 Control TrtB         40         17 asymptotic    0.242  0.808      1        0.0294 -0.190   0.238 holm           95%     
 #3 Control TrtC         40         19 asymptotic   -0.229  0.818      1        0.0263 -0.183   0.227 holm           95% 
-# ℹ 2 more variables: p_adjust_label <chr>, ci_label <chr>
 #
 summary(fit)
 ```

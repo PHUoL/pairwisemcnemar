@@ -28,7 +28,7 @@ dat.asymp <- mcnemar_control(dat, id = "id", condition = "condition", outcome = 
 
 ## Cohen's *g*
 
-Cohen's *g* has been used as an effect size with the McNemar test. It was designed to test if there was a significant departure of a population proportion from 0.5 and has been suggest as an effect size for the sign test [@cohen1992]. The sign test (look Siegal for definition.is similar to the McNemar test.
+Cohen's *g* has been used as an effect size with the McNemar test. It was designed to test if there was a significant departure of a population proportion from 0.5 and has been suggested as an effect size for the sign test [@cohen1992]. The effect size for sign test is similar to the McNemar test.
 
 $$
 g = P -0.5
@@ -40,14 +40,14 @@ $$
 g = {\frac{b}{b+c}} -0.5
 $$
 
-When the option `include_g = TRUE` is included in `mcnemar_table()`, the function calls [cohens_g](https://easystats.github.io/effectsize/reference/cohens_g.html) function from the **effectsize** package.
+When the option `include_g = TRUE` is included in `mcnemar_table()`, the function calls [cohens_g](https://easystats.github.io/effectsize/reference/cohens_g.html) function from the [effectsize](https://easystats.github.io/effectsize/) package.
 
 ```{r}
 dat.cohens_g.marginal <- mcnemar_table(dat.asymp, data=dat,include_g = TRUE)
 dat.cohens_g.marginal
 ```
 
-The output from `mcnemar_control()` shows a table with a row for each treatment comparisons with the control. The cells from the $2 \times 2$ contingency is presented by four columns, with the discordant cells represented by columns `b` and `c`, and the concordant cells by `a` and `d`. Finally, column cohens_g shows Cohen's *g* that was estimated from the [cohens_g](https://easystats.github.io/effectsize/reference/cohens_g.html) function. No confidence intervals are shown, as the `methodCI = "none"`which is the default has been used here. `mcnemar_control()` includes a marginal and two methods for adjusting the estimates for the confidence intervals to account for multiple McNemar test comparisons.
+The output from `mcnemar_control()` shows a table with a row for each treatment comparisons with the control. The cells from the $2 \times 2$ contingency is presented by four columns, with the discordant cells represented by columns `b` and `c`, and the concordant cells by `a` and `d`. Finally, column `cohens_g` shows Cohen's *g* that was estimated from the [cohens_g](https://easystats.github.io/effectsize/reference/cohens_g.html) function. No confidence intervals are shown, as the `methodCI = "none"` which is the default has been used here. `mcnemar_control()` includes three methods for calculating confidence intervals, an unadjusted `"marginal"` option and two methods for adjusting the estimates for the confidence intervals to account for multiple McNemar test comparisons.
 
 ### Marginal confidence intervals {#sec-marginalCI}
 
@@ -61,7 +61,7 @@ dat.cohens_g.marginal
 
 ### Simultaneous max-\|t\| confidence intervals {#sec-simultaneousCI}
 
-The `method="simultaneous"` provides the user with simultaneous confidence intervals for Cohen’s $g$ were obtained using a **subject-level bootstrap max-\|*t*\|** procedure, where bootstrap replicates of the vector of treatment-specific $g$ estimates are studentized, the maximum absolute studentized deviation over treatments are recorded in each replicate, and the resulting bootstrap distribution is used to derive a **single-step family-wise critical value** for simultaneous confidence intervals.This procedure is analogous to other bootstrap max-*t* simultaneous-inference methods [@kuchibhotla2022], such as the [simultaneous_ci](https://rdrr.io/cran/PosiR/man/simultaneous_ci.html) function in the **PosiR** package[@Chukwuma2025], but is specialized to paired binary McNemar-type effect sizes rather than regression coefficients across a model universe. It consists of the following steps:
+The `method="simultaneous"` provides the user with simultaneous confidence intervals for Cohen’s $g$ that are obtained using a **subject-level bootstrap max-\|*t*\|** procedure, where bootstrap replicates of the vector of treatment-specific $g$ estimates are studentized, the maximum absolute studentized deviation over treatments are recorded in each replicate, and the resulting bootstrap distribution is used to derive a **single-step family-wise critical value** for simultaneous confidence intervals.This procedure is analogous to other bootstrap max-*t* simultaneous-inference methods [@kuchibhotla2022], such as the [simultaneous_ci](https://rdrr.io/cran/PosiR/man/simultaneous_ci.html) function in the **PosiR** package[@Chukwuma2025], but is specialized to paired binary McNemar-type effect sizes rather than regression coefficients used in regression models. It consists of the following steps:
 
 1.  Re-sample subjects with replacement;
 
@@ -71,7 +71,7 @@ The `method="simultaneous"` provides the user with simultaneous confidence inter
 
 4.  Take the **maximum absolute studentized deviation** across the treatment family in each bootstrap replicate;
 
-5.  Use the bootstrap distribution of that maximum to get one common critical value,
+5.  Use the bootstrap distribution of that maximum to get one common critical value;
 
 6.  Build simultaneous intervals for every treatment using that family-wise critical value.
 
@@ -90,7 +90,7 @@ The procedure can be summarised as follows:
 
 2.  Recode outcomes to binary values
 
-    Using `outcome_levels`, outcomes are recoded so that the **second level** is treated as success (`1`) and the first as failure (`0`). This binary representation is allows the discordant counts $b$ and $c$ to be reconstructed in each comparison and in each bootstrap sample.
+    Using `outcome_levels`, outcomes are recoded so that the **second level** is treated as success (`1`) and the first as failure (`0`). This binary representation allows the discordant counts $b$ and $c$ to be reconstructed in each comparison and in each bootstrap sample.
 
 3.  Compute the original vector of Cohen's *g* estimates
 
@@ -104,7 +104,7 @@ The procedure can be summarised as follows:
 
 4.  Bootstrap the subjects
 
-    The code then re-samples the subjects with replacement $R$ times, carrying along each subject’s full repeated outcome profile across control and all treatments. This preserves the correlation across treatment-vs-control comparisons in the re-sampled data.
+    The code then re-samples the subjects with replacement $R$ times, carrying along each subject’s full repeated outcome profile across control and all treatments. This preserves the correlation across control-vs-treatment comparisons in the re-sampled data.
 
 5.  Recompute the vector of Cohen's *g* values in each bootstrap sample
 
@@ -225,7 +225,7 @@ The first two steps are the same as for the procedure on the original *g* scale 
         \eta_{j}^{*} = \log{\frac{p_{j}^{*}}{1-p_{j}^{*}}}
         $$
 
-        only if $0 \lt p_{j}^{*} \lt 1$. Otherwise $\text{NA}$. This is done using the `boot::boot()` function on the **subject rows** of the wide repeated-measures dataset. This is importan as it preserves the dependence structure across all treatment-versus-control comparisons because each bootstrap replicate carries the **full repeated outcome profile** of each resampled subject. This is what makes the intervals simultaneous at the **family level** across treatments.
+        only if $0 \lt p_{j}^{*} \lt 1$. Otherwise $\text{NA}$. This is done using the `boot::boot()` function on the **subject rows** of the wide repeated-measures dataset. This is important as it preserves the dependence structure across all control-versus-treatment comparisons because each bootstrap replicate carries the **full repeated outcome profile** of each re-sampled subject. This is what makes the intervals simultaneous at the **family level** across treatments.
 
 6.  Estimate bootstrap standard errors on the logit scale
 
@@ -251,7 +251,7 @@ The first two steps are the same as for the procedure on the original *g* scale 
     Z_{j}^{*} = \frac{\eta_{j}^{*}-\hat{\eta_{j}}}{\hat{\text{SE}_{n,j}}}
     $$
 
-    Then, for each replicate, it computes the familywise maximum statistic:
+    Then, for each replicate, it computes the family-wise maximum statistic:
 
     $$
     M^{*(r)}= \max_{j} |Z_{j}^{*(r)}|
@@ -284,9 +284,5 @@ The first two steps are the same as for the procedure on the original *g* scale 
 11. Flag degenerate treatments
 
     Finally, the method marks treatments as degenerate if they were boundary/no-discordant cases or if their bootstrap $\text{SE}$ on the logit scale is zero or non-finite. These flags are returned in the output so downstream print / summary methods can recommend marginal intervals when appropriate.
-
-## Difference
-
-d
 
 # References {#sec-ref_effectsize}

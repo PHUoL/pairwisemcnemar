@@ -57,7 +57,7 @@ dat <- mcnemar_example_long(seed = 1)
 tibble::tibble(dat)
 ```
 
-A particularly suitable design is one in which condition order is **randomized or counterbalanced**. In repeated-measures and crossover experiments, sequence randomization is the main design mechanism that prevents treatment from being tied to a single period/order position. When treatments are spread across different positions in the sequence, general practice, fatigue, or time trends are more evenly distributed across conditions, making pairwise control-versus-treatment differences easier to interpret as treatment-related rather than purely order-related. Counterbalancing strategies such as balanced Latin squares or Williams designs are standard tools for this purpose.
+A particularly suitable design is one in which condition order is **randomized or counterbalanced**. In repeated-measures and crossover experiments, sequence randomization is the main design mechanism that prevents treatment from being tied to a single period/order position. When treatments are spread across different positions in the sequence, general practice, fatigue, or time effects are more evenly distributed across conditions, making pairwise control-versus-treatment differences easier to interpret as treatment-related rather than purely order-related. Counterbalancing strategies such as balanced Latin squares or Williams designs are standard tools for this purpose.
 
 Washout is also part of a suitable design whenever carry-over is scientifically plausible. A **washout period** is inserted between conditions to allow residual effects of one condition to dissipate before the next treatment is applied. Washout does not guarantee the complete absence of carry-over, but it improves the interpretability of repeated-condition comparisons and is a standard design recommendation in crossover studies whenever treatments may have lingering effects.
 
@@ -87,11 +87,11 @@ Therefore, if a **randomized-order** or **counterbalanced** design was used inst
 
 ## Extended example
 
-The `mcnemar_control()` function is easy use, however you might not want to use all of the default options, as was previously outlined in [introduction](mcnemarControl.html). Additionally, using `summary()` for your fitted object from `mcnemar_control()` will provide you with additional information that you might find useful.
+The `mcnemar_control()` function is easy to use, however you might not want to use all of the default options, as was previously outlined in the [introduction](mcnemarControl.html). Additionally, using `summary()` for your fitted object from `mcnemar_control()` will provide additional information that you might find useful.
 
-Here is an example of how you can uses `mcnemar_control()` for multiple McNemar tests with the default adjustment for multiplicity and then `mcnemar_table()` for further examination of the contingency tables with estimates for Cohen's g with one method for calculating appropriate confidence intervals. Further details on different methods for estimating confidence intervals for Cohen's *g* is described in [confidence intervals for Cohen's *g*](effect-size.html).
+Here is an example of how you can use `mcnemar_control()` for multiple McNemar tests with the default adjustment for multiplicity and then `mcnemar_table()` for further examination of the contingency tables with estimates for Cohen's *g* with one method for calculating appropriate confidence intervals. Further details on different methods for estimating confidence intervals for Cohen's *g* are described in [Effect size estimation](effect-size.html).
 
-Going back to our data object, `dat` that we have created from the example. `dat` contains 3 columns and 160 rows.`id` is the participant index for the 40 participants. i.e. $40 \times$ the number of treatment `conditions`.
+Going back to our data object, `dat` that we have created from the example. `dat` contains 3 columns and 160 rows. `id` is the participant index for 40 participants. i.e. $40 \times$ the number of treatment `conditions`.
 
 ```{r}
 str(dat)
@@ -137,7 +137,7 @@ fit2 <- mcnemar_control(
 )
 ```
 
-If we now call `fit2`, the mcnemar_control() functions provides a table with some basic information, including a top header, that would allow use to see how each treatment compares to the control. There is a small difference between the `p-value` and the `p-adjusted` value for the comparisons of the control against treatment B and C.
+If we now call `fit2`, the `mcnemar_control()` functions provides a table with some basic information, including a top header, that would allow us to see how each treatment compares to the control. There is a small difference between the `p-value` and the `p-adjusted` value for the comparisons of the control against treatment B (`TrtB`) and C (`TrtC`).
 
 ```{r}
 fit2
@@ -145,10 +145,10 @@ fit2
 
 ### Step 2. Getting additional information
 
-Some users would find that the details provided from `fit` what they required. However, additional details of the analysis of the data can be useful and this can be obtained if we use `summary()` that calls the `mcnemar_control_summary()` function.
+Some users would find that the details provided from `fit2` is what they required. However, additional details from the analysis of the data can be useful. This can be obtained if we use `summary()` that calls the `mcnemar_control_summary()` function.
 
 ```{r}
 summary(fit2)
 ```
 
-`summary()` outputs the table and the header as `fit`, with a slight difference in the order of the McNemar tests, based on the value for `sort_by=`. The default behaviour show the comparison with lowest `p_adjusted` (this is the default) value on the top with the comparison with the second smallest `p-adjusted` value next and so on. `summary()` also provides 5 additional details. These include an analysis overview, an indication of which treatments had significant p-values and descriptive summary of the discordant-pairs just before the table. There is a **Note** section. In our example, we are informed that the test statistic is reported as `NA` as this is not calculated for the mid-*p* method. Finally, we are reminded that we can get estimates for Cohen's *g* and confidence intervals by using the `mcnemar_table()` function.
+`summary()` outputs the table and the header as `fit2`, with a slight difference in the order of the McNemar tests, based on the value for `sort_by=`. The default behaviour show the comparison with lowest `p_adjusted` (this is the default) value on the top with the comparison with the second smallest `p-adjusted` value next and so on. `summary()` also provides 5 additional details. These include an analysis overview, an indication of which treatments had significant p-values and descriptive summary of the discordant-pairs just before the table. There is a **Note** section. In our example, we are informed that the test statistic is reported as `NA` as this is not calculated for the mid-*p* method. Finally, we are reminded that we can get estimates for Cohen's *g* and confidence intervals by using the `mcnemar_table()` function.

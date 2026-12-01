@@ -19,8 +19,8 @@ knitr::opts_chunk$set(
 )
 ```
 
-`mcnemarControl` provides a control-vs-treatment McNemar test
-comparisons.
+`mcnemarControl` provides a workflow for multiple McNemar tests for
+comparisons of a control with a treatment.
 
 ## Data requirements
 
@@ -44,7 +44,9 @@ between control and each treatment.
 
 ## Basic example
 
-The example data in this package’s is a long-format example `dat`
+The example data in this package is a long-format example `dat`. Loading
+the R package `mcnemarControl` allows you to directly access the
+functions.
 
 ```{r setup}
 library(mcnemarControl)
@@ -64,7 +66,7 @@ The order of the outcome levels determines what is contained in each
 cell of the contingency table. By default the outcome_levels =
 c("No","Yes"). This then allows the part of the function `run_mcmenar()`
 to calculate the number of discordant values (i.e. `b+c` from the
-contigency table)
+contingency table).
 
 ```{r}
 dat <- mcnemar_example_long(n = 40, seed = 1)
@@ -87,13 +89,26 @@ and the analysis settings used.
 summary(fit)
 ```
 
-## Choose method (asymptotic / cc / midp)
+## Choose a method
 
-`mcnemar_control()` supports three methods:
+`mcnemar_control()` supports five methods, using the functions from the
+[contingencytables](https://ocbe-uio.github.io/contingencytables/) R
+package:
 
-- `"asymptotic"`: the standard asymptotic McNemar test,
-- `"cc"`: asymptotic McNemar test with continuity correction,
-- `"midp"`: McNemar mid-P approach.
+- `"asymptotic"`: the standard asymptotic test with
+  [McNemar_asymptotic_test_paired_2x2(
+  )](https://ocbe-uio.github.io/contingencytables/reference/McNemar_asymptotic_test_paired_2x2.html),
+- `"cc"`: the asymptotic test with continuity correction with
+  [McNemar_asymptotic_test_CC_paired_2x2(
+  )](https://ocbe-uio.github.io/contingencytables/reference/McNemar_asymptotic_test_CC_paired_2x2.html),
+- `"midp"`: the mid-P test with [McNemar_midP_test_paired_2x2(
+  )](https://ocbe-uio.github.io/contingencytables/reference/McNemar_midP_test_paired_2x2.html).
+- "exact_cond": the exact conditional test with
+  [McNemar_exact_cond_test_paired_2x2(
+  )](https://ocbe-uio.github.io/contingencytables/reference/McNemar_exact_cond_test_paired_2x2.html)
+- "exact_uncond": the exact conditional test with
+  [McNemar_exact_unconditional_test_paired_2x2(
+  )](https://ocbe-uio.github.io/contingencytables/reference/McNemar_exact_unconditional_test_paired_2x2.html)
 
 > Note: `midp` does not return a Z statistic (it is reported as `NA`),
 > but it returns p-values.
@@ -127,7 +142,7 @@ $$
 Because it uses $\vert{b-c}\rvert$, the returned $z_{cc}$ is always
 $≥ 0$
 
-### Example: compare methods
+### Example on comparing different methods for McNemar test
 
 ```{r}
 fit_asym <- mcnemar_control(
@@ -269,14 +284,18 @@ treatment=`"Yes"`, - `tab[2,1]` corresponds to control=`"Yes"`,
 treatment=`"No"`, and therefore the meaning of discordant counts and the
 sign of `Z` are interpretable.
 
-### Contigency table functionality
+### Contingency table functionality
 
-A `mcnemar_table()` has been added to provide a table that summarises
-the values for each contingency table with some additional
+A `mcnemar_table()` function has been added to provide a table that
+summarises the values for each contingency table with some additional
 functionality. By dafault `mcnemar_table()` produces a table with only 4
 columns, each representing one of the cells from the contingency table.
-(i.e. in the order `a`, `b`, `c`, `d`.). default can then be used with
-the `DiscreteTests` and `DiscreteFWER` package. This allows the user to
-use the `DHolm()` function to calculate p-values for the mcnemar tests
-functions from the `DiscreteTests` package. The `mcnemar_test_pv()`
-function can perform the asymptotic or exact Mcnemar test.
+(i.e. in the order `a`, `b`, `c`, `d`.). The default can then be used
+with the
+[DiscreteTests](https://CRAN.R-project.org/package=DiscreteTests) and
+[DiscreteFWER](https://CRAN.R-project.org/package=DiscreteFWER) package.
+This allows the user to use the `DHolm()` function to calculate p-values
+for the Mcnemar tests functions from the
+[DiscreteTests](https://CRAN.R-project.org/package=DiscreteTests)
+package. The `mcnemar_test_pv()` function can perform the asymptotic or
+exact McNemar test.

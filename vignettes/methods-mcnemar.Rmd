@@ -1,5 +1,5 @@
 ---
-title: "McNemar test methods"
+title: "Overview of McNemar test methods"
 output: rmarkdown::html_vignette
 vignette: >
   %\VignetteIndexEntry{McNemar methods}
@@ -14,13 +14,15 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 # Overview {#sec-overview}
 
-The `mcnemar_control()` function implements five different methods from the [contingencytables](https://ocbe-uio.github.io/contingencytables/) package. Each of the five McNemar test methods have been described by @fagerland2013. An [overview of McNemar test methods](methods-mcnemar.html) for multiple McNemar tests has been provided with an extended example of how you might want to use the function, alongside how your chosen study design affects interpretation of results.
+The `mcnemar_control()` function implements five different methods from the [contingencytables](https://ocbe-uio.github.io/contingencytables/) package. Each of the five McNemar test methods have been described by @fagerland2013.
+
+An [overview of McNemar test methods](methods-mcnemar.html) for multiple McNemar tests has been provided with an extended example of how you might want to use the function, alongside how your chosen study design affects interpretation of results.
 
 Each of the five McNemar test method applied to analyse data from a single $2\times2$ contingency table is outlined with guidance on single and multiple use.
 
 ## The asymptotic McNemar test {#sec-asymp}
 
-For the asymptotic McNemar test, the [McNemar_asymptotic_test_paired_2x2](https://ocbe-uio.github.io/contingencytables/reference/McNemar_asymptotic_test_paired_2x2.html) function calculates a $Z$ statistic from a $2\times2$ contingency table, where
+For the asymptotic McNemar test, the [McNemar_asymptotic_test_paired_2x2( )](https://ocbe-uio.github.io/contingencytables/reference/McNemar_asymptotic_test_paired_2x2.html) function calculates a $Z$ statistic from a $2\times2$ contingency table, where
 
 $$
 Z = \frac{b-c}{\sqrt{(b + c)}}
@@ -406,3 +408,5 @@ library(mcnemarControl) library(dplyr)
 # Example long-format paired binary dataset
 
 dat \<- mcnemar_example_long(n = 60, seed = 42) \`\`
+
+# References {#sec-ref_methods}
